@@ -1,0 +1,6 @@
+{
+  "name": "CHOICE E-Commerce",
+  "description": "An advanced, production-quality front-end e-commerce website built with vanilla HTML, CSS, and JS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

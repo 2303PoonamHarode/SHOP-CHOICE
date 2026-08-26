@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHOICE | Premium E-Commerce</title>
+    <meta
+      name="description"
+      content="An advanced, production-quality front-end e-commerce website."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <header id="site-header" class="header">
+      <div class="container header-inner">
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn mobile-only"
+          aria-label="Menu"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+
+        <a href="#" class="brand-logo" id="nav-home">CHOICE</a>
+
+        <div class="nav-center">
+          <div class="search-bar">
+            <svg
+              class="search-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <button
+            id="nav-wishlist"
+            class="icon-btn has-badge"
+            aria-label="Wishlist"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+              />
+            </svg>
+            <span class="badge" id="wishlist-badge">0</span>
+          </button>
+          <button id="nav-cart" class="icon-btn has-badge" aria-label="Cart">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              />
+            </svg>
+            <span class="badge" id="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <div class="hero-content">
+            <h1 class="hero-title">Elevate Your Style</h1>
+            <p class="hero-subtitle">
+              Discover new arrivals for the modern wardrobe.
+            </p>
+          </div>
+        </div>
+
+        <div class="container layout-shop">
+          <aside class="sidebar" id="sidebar-filters">
+            <div class="sidebar-header mobile-only">
+              <h3>Filters</h3>
+              <button id="close-filters-btn" class="icon-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="filter-group">
+              <h4 class="filter-title">Category</h4>
+              <div id="filter-categories" class="filter-options"></div>
+            </div>
+
+            <div class="filter-group">
+              <h4 class="filter-title">Price Range</h4>
+              <div class="range-slider">
+                <input
+                  type="range"
+                  id="filter-price"
+                  min="0"
+                  max="300"
+                  step="10"
+                  value="300"
+                />
+                <div class="range-value">
+                  Up to $<span id="price-value">300</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4 class="filter-title">Minimum Rating</h4>
+              <div id="filter-ratings" class="filter-options"></div>
+            </div>
+
+            <div class="filter-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="filter-instock" />
+                <span class="slider"></span>
+                <span class="label-text">In Stock Only</span>
+              </label>
+            </div>
+
+            <button id="reset-filters" class="btn btn-outline btn-full">
+              Reset Filters
+            </button>
+          </aside>
+
+          <div class="shop-content">
+            <div class="shop-header">
+              <p id="product-count">Loading results...</p>
+              <div class="sort-controls">
+                <button
+                  id="mobile-filter-btn"
+                  class="btn btn-outline mobile-only"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon
+                      points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
+                    />
+                  </svg>
+                  Filters
+                </button>
+                <select
+                  id="sort-select"
+                  class="select-input"
+                  aria-label="Sort products"
+                >
+                  <option value="popularity">Sort by: Popularity</option>
+                  <option value="newest">Newest Arrivals</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="product-grid" class="product-grid"></div>
+
+            <div id="empty-search-state" class="empty-state hidden">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <h3>No products found</h3>
+              <p>
+                We couldn't find any products matching your search or filters.
+              </p>
+              <button class="btn btn-outline" id="clear-search-btn">
+                Clear Search & Filters
+              </button>
+            </div>
+
+            <div id="load-more-container" class="load-more-container hidden">
+              <button id="load-more-btn" class="btn btn-outline">
+                Load More
+              </button>
+            </div>
+
+            <div
+              id="recently-viewed-section"
+              class="recently-viewed-section hidden"
+            >
+              <h3>Recently Viewed</h3>
+              <div class="recent-grid" id="recent-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-wishlist" class="view hidden container">
+        <div class="page-header">
+          <h2>Your Wishlist</h2>
+        </div>
+        <div id="wishlist-grid" class="product-grid"></div>
+        <div id="wishlist-empty" class="empty-state hidden">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="48"
+            height="48"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+            />
+          </svg>
+          <h3>Your wishlist is empty</h3>
+          <p>Save items you love to build your perfect wardrobe.</p>
+          <button class="btn btn-primary go-shop-btn">Continue Shopping</button>
+        </div>
+      </section>
+
+      <section id="view-checkout" class="view hidden container layout-checkout">
+        <div class="checkout-steps">
+          <div class="checkout-main">
+            <h2>Checkout</h2>
+
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <div id="checkout-step-1" class="checkout-step active">
+                <h3>1. Shipping Information</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="co-name">Full Name</label>
+                    <input type="text" id="co-name" required />
+                    <span class="error-msg">Name is required</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="co-email">Email</label>
+                    <input type="email" id="co-email" required />
+                    <span class="error-msg">Valid email is required</span>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="co-address">Address</label>
+                    <input type="text" id="co-address" required />
+                    <span class="error-msg">Address is required</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="co-city">City</label>
+                    <input type="text" id="co-city" required />
+                    <span class="error-msg">City is required</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="co-zip">ZIP Code</label>
+                    <input type="text" id="co-zip" required />
+                    <span class="error-msg">ZIP Code is required</span>
+                  </div>
+                </div>
+                <div class="step-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="btn-next-step"
+                  >
+                    Continue to Payment
+                  </button>
+                </div>
+              </div>
+
+              <div id="checkout-step-2" class="checkout-step hidden">
+                <h3>2. Payment Method</h3>
+                <div class="form-grid">
+                  <div class="form-group full-width">
+                    <label for="co-card">Card Number</label>
+                    <input
+                      type="text"
+                      id="co-card"
+                      placeholder="0000 0000 0000 0000"
+                      maxlength="19"
+                      required
+                    />
+                    <span class="error-msg"
+                      >Enter a valid 16-digit card number</span
+                    >
+                  </div>
+                  <div class="form-group">
+                    <label for="co-exp">Expiry (MM/YY)</label>
+                    <input
+                      type="text"
+                      id="co-exp"
+                      placeholder="MM/YY"
+                      maxlength="5"
+                      required
+                    />
+                    <span class="error-msg">Required</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="co-cvv">CVV</label>
+                    <input
+                      type="password"
+                      id="co-cvv"
+                      placeholder="123"
+                      maxlength="4"
+                      required
+                    />
+                    <span class="error-msg">Required</span>
+                  </div>
+                </div>
+                <div class="step-actions split">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    id="btn-prev-step"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="btn-submit-order"
+                  >
+                    Place Order
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="checkout-sidebar">
+            <div class="order-summary-card">
+              <h3>Order Summary</h3>
+              <div id="checkout-items" class="checkout-items"></div>
+              <div class="summary-totals">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="co-subtotal">$0.00</span>
+                </div>
+                <div
+                  class="summary-row discount-row hidden"
+                  id="co-discount-row"
+                >
+                  <span>Discount</span>
+                  <span id="co-discount">-$0.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>Shipping</span>
+                  <span>Free</span>
+                </div>
+                <div class="summary-row total-row">
+                  <span>Total</span>
+                  <span id="co-total">$0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-success" class="view hidden container text-center">
+        <div class="success-content">
+          <div class="success-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="64"
+              height="64"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <path d="m9 11 3 3L22 4" />
+            </svg>
+          </div>
+          <h2>Order Confirmed!</h2>
+          <p>
+            Thank you for shopping with CHOICE. Your order has been placed
+            successfully.
+          </p>
+          <div class="order-meta">
+            <p>
+              Order Number: <strong id="success-order-num">#ORD-XXXXXX</strong>
+            </p>
+            <p>We've sent a confirmation email to your inbox.</p>
+          </div>
+          <button class="btn btn-primary go-shop-btn">Continue Shopping</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="cart-backdrop" class="backdrop hidden"></div>
+    <aside id="cart-drawer" class="drawer right">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button id="close-cart-btn" class="icon-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-content">
+        <div id="cart-items-container" class="cart-items-container"></div>
+        <div id="cart-empty" class="empty-state hidden">
+          <p>Your cart is empty.</p>
+          <button class="btn btn-outline" id="cart-continue-shopping">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+      <div class="drawer-footer" id="cart-footer">
+        <div class="promo-code">
+          <div class="promo-input-group">
+            <input
+              type="text"
+              id="promo-input"
+              placeholder="Promo code (CHOICE10)"
+            />
+            <button id="apply-promo-btn" class="btn btn-outline btn-small">
+              Apply
+            </button>
+          </div>
+          <div id="promo-msg" class="promo-msg"></div>
+        </div>
+        <div class="cart-totals">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row discount-row hidden" id="cart-discount-row">
+            <span>Discount</span>
+            <span id="cart-discount">-$0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+        <button id="checkout-btn" class="btn btn-primary btn-full">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+
+    <div id="modal-backdrop" class="backdrop hidden"></div>
+    <dialog id="product-modal" class="modal">
+      <button
+        id="close-modal-btn"
+        class="icon-btn modal-close-btn"
+        aria-label="Close dialog"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div class="modal-content" id="modal-content-body"></div>
+    </dialog>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
